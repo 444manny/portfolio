@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS profile(
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
     role TEXT NOT NULL,
-    SUMMARY TEXT NOT NULL,
+    summary TEXT NOT NULL,
     email TEXT NOT NULL,
     phone TEXT NOT NULL,
     linkedin_url TEXT,
@@ -11,30 +11,30 @@ CREATE TABLE IF NOT EXISTS profile(
 );
 
 CREATE TABLE IF NOT EXISTS education (
-    id serial PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     institution TEXT NOT NULL,
     location TEXT NOT NULL,
     qualification TEXT NOT NULL,
-    start_date DATE NOT NULL,
-    end_date DATE NOT NULL,
+    start_date TEXT,
+    end_date TEXT,
     sort_order INT DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS experience (
-    id serial PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
+    title TEXT NOT NULL,
     company TEXT NOT NULL,
     location TEXT NOT NULL,
-    role TEXT NOT NULL,
-    start_date DATE NOT NULL,
-    end_date DATE NOT NULL,
-    description TEXT NOT NULL,
+    start_date TEXT,
+    end_date TEXT,
+    bullets TEXT[] NOT NULL,
     sort_order INT DEFAULT 0
 );
 
-CREATE TABLE IF NOT EXISTS project (
+CREATE TABLE IF NOT EXISTS projects (
     id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
-    slug TEXT UNIQUE NOT NULL, 
+    slug TEXT UNIQUE NOT NULL,
     tagline TEXT,
     tech_stack TEXT[] NOT NULL,
     bullets TEXT[] NOT NULL,
@@ -44,14 +44,12 @@ CREATE TABLE IF NOT EXISTS project (
     sort_order INT DEFAULT 0
 );
 
-CREATE TABLE IF NOT EXISTS skill (
+CREATE TABLE IF NOT EXISTS skills (
     id SERIAL PRIMARY KEY,
-    name TEXT NOT NULL,
     category TEXT NOT NULL,
-    proficiency INT NOT NULL,
+    items TEXT[] NOT NULL,
     sort_order INT DEFAULT 0
 );
-
 
 -- Seed: profile
 INSERT INTO profile (name, role, summary, email, phone, linkedin_url, github_url, status)
@@ -72,8 +70,8 @@ VALUES (
   'Technological University Dublin',
   'Dublin',
   'BSc in Computer Science',
-  05/06/2022,
-  05/06/2026,
+  'September 2022',
+  'May 2026',
   1
 ) ON CONFLICT DO NOTHING;
 
