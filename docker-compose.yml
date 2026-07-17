@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: portfolio
-      POSTGRES_PASSWORD: portfolio123
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_this_password}
       POSTGRES_DB: portfolio
     volumes:
       - db_data:/var/lib/postgresql/data
@@ -25,13 +25,21 @@ services:
       DB_HOST: db
       DB_PORT: 5432
       DB_USER: portfolio
-      DB_PASSWORD: portfolio123
+      DB_PASSWORD: ${DB_PASSWORD:-change_this_password}
       DB_NAME: portfolio
     depends_on:
       db:
         condition: service_healthy
+    expose:
+      - "4000"
+
+  client:
+    build: ./client
+    restart: unless-stopped
+    depends_on:
+      - server
     ports:
-      - "4000:4000"
+      - "80:80"
 
 volumes:
   db_data:
