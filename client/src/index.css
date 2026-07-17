@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background-color: #F5A623;
+  color: #0B1120;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+::-webkit-scrollbar-thumb {
+  background: #232E47;
+  border-radius: 999px;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #F5A623;
+  outline-offset: 3px;
+}
+
+.card-grid-bg {
+  background-image:
+    linear-gradient(#1B2438 1px, transparent 1px),
+    linear-gradient(90deg, #1B2438 1px, transparent 1px);
+  background-size: 24px 24px;
+}

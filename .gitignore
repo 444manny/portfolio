@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Environment variables (secrets — never commit these)
+.env
+.env.local
+server/.env
+client/.env
+
+# Build output
+dist/
+build/
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/*
+!.vscode/extensions.json
+
+# Database data (if you ever run Postgres outside Docker locally)
+*.sqlite
+
+# Package manager lock file conflicts (optional — many teams DO commit these, see note below)
